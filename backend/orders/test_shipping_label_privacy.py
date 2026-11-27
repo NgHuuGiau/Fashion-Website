@@ -53,8 +53,8 @@ class ShippingLabelPrivacyTest(TestCase):
     def test_proxies_block_direct_label_urls(self):
         root = Path(__file__).resolve().parents[2]
         self.assertIn(
-            "handle /media/shipping_labels/*", (root / "Caddyfile.windows").read_text()
+            "handle /media/shipping_labels/*", (root / "config" / "Caddyfile.windows").read_text()
         )
         self.assertIn(
-            "location ^~ /media/shipping_labels/", (root / "nginx.conf").read_text()
+            "location ^~ /media/shipping_labels/", (root / "nginx" / "nginx.conf").read_text()
         )
