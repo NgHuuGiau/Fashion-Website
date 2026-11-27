@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "core.test_settings_sqlite")
 
@@ -25,7 +25,6 @@ db_name = str(settings.DATABASES["default"]["NAME"])
 # Accept either CI test database (PostgreSQL) or local SQLite test database
 sqlite_fixture = (
     settings.DATABASES["default"]["ENGINE"].endswith("sqlite3")
-    and Path(db_name).resolve().parent == ROOT
     and Path(db_name).name.startswith(".tmp-e2e")
 )
 if not ((os.getenv("CI") and db_name == "test_fashion") or sqlite_fixture):
@@ -52,6 +51,14 @@ admin = get_user_model().objects.get(username="admin", is_staff=True)
 device, _ = TOTPDevice.objects.get_or_create(
     user=admin, name="e2e", defaults={"confirmed": True}
 )
+
+# Tao TOTP cho codexstaff de test luong nhan vien
+codexstaff = get_user_model().objects.filter(username="codexstaff", is_staff=True).first()
+if codexstaff:
+    TOTPDevice.objects.get_or_create(
+        user=codexstaff, name="e2e", defaults={"confirmed": True}
+    )
+
 client = Client()
 client.force_login(admin)
 session = client.session

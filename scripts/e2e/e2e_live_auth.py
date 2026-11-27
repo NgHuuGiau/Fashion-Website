@@ -16,7 +16,7 @@ import time
 
 import requests
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE = os.environ.get("BASE_URL", "http://127.0.0.1:8123")
 LOG = os.path.join(ROOT, ".tmp-e2e-server.log")
 DB = os.path.join(ROOT, "backend", ".tmp-e2e.sqlite3")
@@ -89,7 +89,15 @@ def wait_for(fn, timeout=15, i=0.5):
 
 
 def log_text() -> str:
-    return open(LOG, encoding="utf-8", errors="replace").read()
+    """Doc tu ca .tmp-e2e-server.log va server_out.txt (de ho tro ca 2 cach chay server)."""
+    parts = []
+    for path in [LOG, os.path.join(ROOT, "server_out.txt")]:
+        if os.path.exists(path):
+            try:
+                parts.append(open(path, encoding="utf-8", errors="replace").read())
+            except Exception:  # noqa: BLE001
+                pass
+    return "\n".join(parts)
 
 
 def email_for(addr: str) -> str:

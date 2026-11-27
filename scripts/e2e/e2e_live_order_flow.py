@@ -12,7 +12,7 @@ import time
 
 import requests
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE = os.environ.get("BASE_URL", "http://127.0.0.1:8123")
 DB = os.path.join(ROOT, "backend", ".tmp-e2e.sqlite3")
 sys.path.insert(0, os.path.join(ROOT, "backend"))
